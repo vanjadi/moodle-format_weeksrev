@@ -185,7 +185,7 @@ class renderer extends section_renderer {
 
         if ($section->uservisible) {
             $title = html_writer::tag('a', $title,
-                ['href' => course_get_url($course, $section->section), 'class' => $linkclasses]);
+                ['href' => new \moodle_url('/course/section.php', ['id' => $section->id]), 'class' => $linkclasses]);
         }
         $o .= $this->output->heading($title, 3, 'section-title');
 
