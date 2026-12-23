@@ -193,7 +193,9 @@ class renderer extends section_renderer {
         $summary = new summary($courseformat, $section);
         $o .= $summary->format_summary_text();
         $o .= html_writer::end_tag('div');
-        $o .= $this->section_activity_summary($section, $course, null);
+        $cmsummaryclass = $courseformat->get_output_classname('content\\section\\cmsummary');
+        $cmsummary = new $cmsummaryclass($courseformat, $section);
+        $o .= $this->render($cmsummary);
 
         $availability = new availability($courseformat, $section);
         $o .= $this->render($availability);
